@@ -219,10 +219,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       scheduledCountBadge.textContent = String(sorted.length);
     }
 
-    scheduledList.innerHTML = '';
+    scheduledList.replaceChildren();
 
     if (sorted.length === 0) {
-      scheduledList.innerHTML = '<div class="empty-scheduled">No scheduled messages.</div>';
+      const emptyEl = document.createElement('div');
+      emptyEl.className = 'empty-scheduled';
+      emptyEl.textContent = 'No scheduled messages.';
+      scheduledList.appendChild(emptyEl);
       return;
     }
 
@@ -369,10 +372,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       historyToolbar.classList.toggle('hidden', history.length === 0);
     }
 
-    historyList.innerHTML = '';
+    historyList.replaceChildren();
 
     if (history.length === 0) {
-      historyList.innerHTML = '<div class="empty-scheduled">No delivery history yet.</div>';
+      const emptyEl = document.createElement('div');
+      emptyEl.className = 'empty-scheduled';
+      emptyEl.textContent = 'No delivery history yet.';
+      historyList.appendChild(emptyEl);
       return;
     }
 

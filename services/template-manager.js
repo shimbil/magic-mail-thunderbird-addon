@@ -222,7 +222,7 @@
       if (!categories.includes(this.categoryFilter)) {
         this.categoryFilter = 'All';
       }
-      this.categorySelect.innerHTML = '';
+      this.categorySelect.replaceChildren();
       categories.forEach(cat => {
         const opt = document.createElement('option');
         opt.value = cat;
@@ -290,7 +290,7 @@
       }
 
       if (!this.listEl) return;
-      this.listEl.innerHTML = '';
+      this.listEl.replaceChildren();
 
       if (filtered.length === 0) {
         const emptyNav = document.createElement('div');

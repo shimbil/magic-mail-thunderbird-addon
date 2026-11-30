@@ -85,15 +85,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   if (!settings.mailScheduling && !settings.quickTemplate && contentArea) {
-    contentArea.innerHTML = `
-      <div class="card empty-state">
-        <h3>No Compose Features Enabled</h3>
-        <p style="margin-bottom: 12px;">Enable Mail Scheduling or Quick Templates in Magic Mail settings.</p>
-        <button type="button" class="btn-primary btn-sm" id="emptyOpenSettingsBtn">Open Settings</button>
-      </div>
-    `;
-    const emptySettingsBtn = document.getElementById('emptyOpenSettingsBtn');
-    if (emptySettingsBtn) emptySettingsBtn.addEventListener('click', openSettings);
+    const emptyCard = document.createElement('div');
+    emptyCard.className = 'card empty-state';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'No Compose Features Enabled';
+
+    const desc = document.createElement('p');
+    desc.style.marginBottom = '12px';
+    desc.textContent = 'Enable Mail Scheduling or Quick Templates in Magic Mail settings.';
+
+    const emptySettingsBtn = document.createElement('button');
+    emptySettingsBtn.type = 'button';
+    emptySettingsBtn.className = 'btn-primary btn-sm';
+    emptySettingsBtn.id = 'emptyOpenSettingsBtn';
+    emptySettingsBtn.textContent = 'Open Settings';
+    emptySettingsBtn.addEventListener('click', openSettings);
+
+    emptyCard.append(heading, desc, emptySettingsBtn);
+    contentArea.replaceChildren(emptyCard);
     return;
   }
 

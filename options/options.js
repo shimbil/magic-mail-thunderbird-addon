@@ -5,11 +5,26 @@
  * Developer: Al Shimbil Khan <shimbilmax@gmail.com> | +8801516711976
  */
 
-const SETTINGS_SVG_ICONS = {
-  info: '<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
-  success: '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
-  warning: '<svg class="icon-svg" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-  danger: '<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+const SETTINGS_ICON_SHAPES = {
+  info: [
+    ['circle', { cx: '12', cy: '12', r: '10' }],
+    ['line', { x1: '12', y1: '16', x2: '12', y2: '12' }],
+    ['line', { x1: '12', y1: '8', x2: '12.01', y2: '8' }]
+  ],
+  success: [
+    ['path', { d: 'M22 11.08V12a10 10 0 1 1-5.93-9.14' }],
+    ['polyline', { points: '22 4 12 14.01 9 11.01' }]
+  ],
+  warning: [
+    ['path', { d: 'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z' }],
+    ['line', { x1: '12', y1: '9', x2: '12', y2: '13' }],
+    ['line', { x1: '12', y1: '17', x2: '12.01', y2: '17' }]
+  ],
+  danger: [
+    ['circle', { cx: '12', cy: '12', r: '10' }],
+    ['line', { x1: '15', y1: '9', x2: '9', y2: '15' }],
+    ['line', { x1: '9', y1: '9', x2: '15', y2: '15' }]
+  ]
 };
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -42,7 +57,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (alertTimer) clearTimeout(alertTimer);
     alertEl.className = `alert alert-${type}`;
     if (alertIcon) {
-      alertIcon.innerHTML = SETTINGS_SVG_ICONS[type] || SETTINGS_SVG_ICONS.success;
+      const shapes = SETTINGS_ICON_SHAPES[type] || SETTINGS_ICON_SHAPES.success;
+      alertIcon.replaceChildren(UIHelpers.createSvgIcon(shapes));
     }
     alertMsg.textContent = message;
     alertTimer = setTimeout(() => {
@@ -108,7 +124,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const templates = await StorageService.getTemplates();
     const data = {
       app: 'Magic Mail',
-      version: '1.1',
+      version: (api && api.runtime && api.runtime.getManifest ? api.runtime.getManifest().version : '1.1.1'),
       exportDate: new Date().toISOString(),
       templates
     };
